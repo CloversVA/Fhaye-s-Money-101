@@ -277,7 +277,7 @@ html[data-bunt="off"] .bgi::before{display:none}
 var PRO="shared";try{var pv=localStorage.getItem("money-profile-switch");localStorage.removeItem("money-profile-switch");PRO=pv=="mae"||pv=="fhaye"?pv:"shared"}catch(x){}
 var NAME=PRO=="mae"?"Mae":PRO=="shared"?"Fhaye & Mae":"Fhaye";window.MNAME=NAME;
 (function(){var w=document.getElementById("who");w.value=PRO;var TT=PRO=="shared"?"Our Money":NAME+"’s Money";document.getElementById("ttl").textContent=TT;document.getElementById("subt").textContent=PRO=="shared"?"Fhaye & Mae’s shared subscriptions, gifts & savings, split 50/50":NAME+"’s everything money tracker shit plans";document.title=TT;document.documentElement.style.setProperty("--who",JSON.stringify(NAME));w.addEventListener("change",function(){try{localStorage.setItem("money-profile-switch",w.value)}catch(x){}location.reload()})})();
-var K=PRO=="fhaye"?"fhayes-money-v1":"fhayes-money-v1-"+PRO,START="2026-12",MINM="2025-01",BUD=3000,CARRY=PRO=="fhaye"?1367.34:0;
+var K=PRO=="fhaye"?"fhayes-money-v2":"fhayes-money-v2-"+PRO,START="2026-12",MINM="2025-01",BUD=3000,CARRY=0;
 var DUE={"MariBank CC":5,"Maya Black":21,"Shopee PayLater":15};
 var BILL={"MariBank CC":16,"Maya Black":1,"Shopee PayLater":4};
 function dueTxt(k){return BILL[k]?"Billing "+ord(BILL[k])+" · Due "+ord(DUE[k]):"Due every "+ord(DUE[k])}
@@ -286,7 +286,7 @@ var CATS=["Food","Transport","Shopping","Skincare","Bills","Health","Fun","Other
 var ACC=["Cash","MariBank Debit","MariBank CC","Shopee PayLater"];
 var DEF=[["Netflix",224.5,21],["iCloud",199,25],["YouTube",189,19],["Disney+",144.5,17]],SUBS;
 var S={spends:[],pl:[{id:1,label:"Existing bill",due:"2027-01-15",amt:583.93,paid:false},{id:2,label:"Existing bill",due:"2027-02-15",amt:74.55,paid:false}],loans:[],pays:[]};
-if(PRO!="fhaye")S={spends:[],pl:[],loans:[],pays:[],goals:[],inc:[],sv:[],seeded:1,pv:1,plans:{},rules:[],subs:[]};
+S={spends:[],pl:[],loans:[],pays:[],goals:[],inc:[],sv:[],seeded:1,pv:1,plans:{},rules:[],subs:[]};
 try{var raw=localStorage.getItem(K);if(raw)S=JSON.parse(raw)}catch(x){}
 function seedPlans(){S.bm=S.bm||{};S.plans=S.plans||{};S.rules=S.rules||[];S.goals.forEach(function(g){if(g.id==1007&&g.name=="Books")g.name="Library";if(g.id==1003&&g.name=="Gift")g.name="Gifts"});if(S.pv)return;
 var GI={Tech:1001,Dental:1002,Gifts:1003,Buffer:1004,House:1005,Travel:1006,Library:1007},P={
@@ -303,11 +303,11 @@ S.rules=[{src:3002,a:"2026-12",b:"2099-12",n:"12",plan:"gl"},{src:3002,a:"2026-1
 function fix(){S.loans=S.loans||[];S.bp=S.bp||{};S.goals=S.goals||[];S.inc=S.inc||[];S.sv=S.sv||[];S.pays=S.pays||[];S.spends=S.spends||[];S.pl=S.pl||[];S.paid=S.paid||{};S.rcv=S.rcv||{};S.pays.forEach(function(p){p.date=p.date.slice(0,8)+"15"});S.mode=S.mode||"manual";S.bl=S.bl||[];S.ab=S.ab||{};if(!S.buds){S.buds={};S.buds[START]=BUD}S.subs=S.subs||DEF.map(function(x){return x.slice()});S.spends.forEach(function(x){if(x.acct=="SeaBank CC")x.acct="MariBank CC"});SUBS=S.subs;if(!S.seeded){if(!S.goals.length&&!S.inc.length&&!S.sv.length){var G=[["Tech",4000],["Dental",20000],["Gifts",2131],["Buffer",3600],["House",10500],["Travel",14000],["Library",0]];G.forEach(function(g,n){S.goals.push({id:1001+n,name:g[0],target:0});if(g[1]>0)S.sv.push({id:2001+n,goal:1001+n,t:"d",amt:g[1],date:"2026-12-07",o:1})});S.inc.push({id:3001,name:"Cardinal salary",amt:12000,date:"2026-12-11",rec:"b"},{id:3002,name:"Goodlife salary",amt:5500,date:"2026-12-11",rec:"b"})}S.seeded=1}S.sv.forEach(function(x){if(x.id>=2001&&x.id<=2007)x.o=1});S.sv=S.sv.filter(function(x){if(x.c){S.bl.push({id:x.id,name:x.n||"Loan",amt:x.amt,date:x.date,goal:x.goal,n:1,f:x.date.slice(0,7)});return false}return true});if(!S.m2){S.mode="manual";S.m2=1}S.goals.forEach(function(g){g.target=0});seedPlans();Object.keys(S.plans||{}).forEach(function(k){S.plans[k].lines.forEach(function(l){if(l[1]=="GCash")l[1]="GoTyme"})});if(S.ab)delete S.ab["GCash"];Object.keys(S.plans||{}).forEach(function(k){S.plans[k].lines.forEach(function(l){if(l[2]=="Bills")l[2]="Family";if(l[2]=="Wants")l[2]="Expenses"})});if(!S.m4){S.m4=1;var tl=["Gifts","Buffer"];S.goals=S.goals.filter(function(g){return tl.indexOf(g.name)<0}).concat(tl.map(function(n){return S.goals.filter(function(g){return g.name==n})[0]}).filter(Boolean))}
 if(!S.bpm){S.bpm=1;var t0=new Date(),ts=t0.getFullYear()+"-"+pad(t0.getMonth()+1)+"-"+pad(t0.getDate());S.bl.forEach(function(l){loanInst(l).forEach(function(x){if(x.d<=ts)S.bp[x.l.id+"|"+x.j]=1})})}}
 fix();
-var OST={};if(PRO=="shared")[["fhaye","fhayes-money-v1"],["mae","fhayes-money-v1-mae"]].forEach(function(q){try{var v=localStorage.getItem(q[1]);if(v)OST[q[0]]=JSON.parse(v)}catch(x){}});
+var OST={};if(PRO=="shared")[["fhaye","fhayes-money-v2"],["mae","fhayes-money-v2-mae"]].forEach(function(q){try{var v=localStorage.getItem(q[1]);if(v)OST[q[0]]=JSON.parse(v)}catch(x){}});
 function linked(){var G={},keep=S,ks=SUBS;["fhaye","mae"].forEach(function(p){var st=OST[p];if(!st)return;try{S=JSON.parse(JSON.stringify(st));fix();S.goals.forEach(function(g){if(!g.sh)return;var k=g.name.trim().toLowerCase(),o=G[k]=G[k]||{name:g.name.trim(),b:0,c:0,by:[]},b=bal(g.id),c=svNet(cur,g.id,1);o.b+=b;o.c+=c;o.by.push((p=="mae"?"Mae ":"Fhaye ")+peso(b))})}catch(x){}S=keep;SUBS=ks});return Object.keys(G).map(function(k){return G[k]})}
-var SHS=null,SHC={},inSh=0;if(PRO!="shared"){try{var v0=localStorage.getItem("fhayes-money-v1-shared");if(v0)SHS=JSON.parse(v0)}catch(x){}}
+var SHS=null,SHC={},inSh=0;if(PRO!="shared"){try{var v0=localStorage.getItem("fhayes-money-v2-shared");if(v0)SHS=JSON.parse(v0)}catch(x){}}
 function shx(m){if(!SHS||inSh)return[];if(SHC[m])return SHC[m];var keep=S,ks=SUBS,r=[];inSh=1;try{S=JSON.parse(JSON.stringify(SHS));fix();r=entries(m).map(function(x){return{n:"💞 "+x.n,a:Math.round(x.a/2*100)/100,acc:"Shared · your half",d:x.d,k:"shx",c:x.c}})}catch(x){}inSh=0;S=keep;SUBS=ks;return SHC[m]=r}
-var DB=null,UID=null,UXL=null;function DOC(){return"data/users/"+UID+"/state"+(PRO=="fhaye"?"":"-"+PRO)}
+var DB=null,UID=null,UXL=null;function DOC(){return"data/users/"+UID+"/state2"+(PRO=="fhaye"?"":"-"+PRO)}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}if(DB&&UID){try{DB.doc(DOC()).set(JSON.parse(JSON.stringify(S))).catch(function(){})}catch(x){}}}
 function pad(n){return(n<10?"0":"")+n}
 var nw=new Date(),td=nw.getFullYear()+"-"+pad(nw.getMonth()+1)+"-"+pad(nw.getDate());
@@ -900,7 +900,7 @@ else if(a=="sim"){sim.n=val("sn");sim.a=val("sa");sim.d=val("sd")||td;if(sim.d<S
 if(a=="ux"&&PRO=="shared"&&UXL&&val("u_pb")){var pb=val("u_pb");S.spends.slice(UXL[0]).forEach(function(x){x.by=pb});S.subs.slice(UXL[1]).forEach(function(x){x[6]=pb});S.pl.slice(UXL[2]).forEach(function(x){x.by=pb});S.sv.slice(UXL[3]).forEach(function(x){if(x.t=="d")x.by=pb})}UXL=null;
 note=a=="ux"?"Added ✓":"";save();render()});
 render();
-(async function(){try{var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return;var id=await u.id();if(!id)return;UID=id;DB=d;var sn=await d.doc(DOC()).get();if(PRO!="shared"){try{var ss=await d.doc("data/users/"+id+"/state-shared").get();if(ss.exists){SHS=JSON.parse(JSON.stringify(ss.data()));SHC={};render()}}catch(x){}}if(PRO=="shared"){for(var q of [["fhaye",""],["mae","-mae"]]){try{var os=await d.doc("data/users/"+id+"/state"+q[1]).get();if(os.exists)OST[q[0]]=JSON.parse(JSON.stringify(os.data()))}catch(x){}}}if(sn.exists){S=JSON.parse(JSON.stringify(sn.data()));fix();try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}render()}else{save();if(PRO=="shared")render()}}catch(x){}})();
+(async function(){try{var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return;var id=await u.id();if(!id)return;UID=id;DB=d;var sn=await d.doc(DOC()).get();if(PRO!="shared"){try{var ss=await d.doc("data/users/"+id+"/state2-shared").get();if(ss.exists){SHS=JSON.parse(JSON.stringify(ss.data()));SHC={};render()}}catch(x){}}if(PRO=="shared"){for(var q of [["fhaye",""],["mae","-mae"]]){try{var os=await d.doc("data/users/"+id+"/state2"+q[1]).get();if(os.exists)OST[q[0]]=JSON.parse(JSON.stringify(os.data()))}catch(x){}}}if(sn.exists){S=JSON.parse(JSON.stringify(sn.data()));fix();try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}render()}else{save();if(PRO=="shared")render()}}catch(x){}})();
 })();
 </script>
 <script>
