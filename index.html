@@ -6,6 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fhaye’s Money">
 <title>Fhaye’s Money</title>
+<script>
+/* Cloud sync: paste your Firebase web config here (see SYNC-SETUP.md). Leave null to keep data on each device only. */
+window.MONEY_FIREBASE = null;
+document.documentElement.classList.add("locked");
+</script>
 <meta name="description" content="Income, expenses and savings in one place.">
 <script>(function(){var o=["mint","blush","lavender","ocean"],k=o[Math.floor(Math.random()*o.length)],h=document.documentElement;window.__T=k;h.setAttribute("data-theme","light");if(k!="mint")h.setAttribute("data-color",k)})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💰%3C/text%3E%3C/svg%3E">
@@ -22,7 +27,19 @@ main{max-width:560px;margin:0 auto;padding:24px 16px 56px}
 h1{font-size:2.2rem;line-height:1.05;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
 h2{font-size:1.05rem;margin:22px 0 8px}
 .sub{color:var(--mute);margin:0 0 12px}
-#whow{display:inline-flex;align-items:center;gap:6px;margin:0 0 28px;font-weight:700}
+#whow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 28px;font-weight:700}
+#lockb{font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+#sync{flex-basis:100%;font-weight:400;font-size:.8rem;min-height:1em}
+html.locked main{display:none}
+#lock{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:var(--bg)}
+#lock[hidden]{display:none}
+#lk_f{width:min(360px,100%);display:grid;gap:12px;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:0 10px 30px rgba(120,90,160,.18)}
+#lk_f h2{margin:0;font-size:1.4rem}#lk_f p{margin:0}.lk_i{font-size:2.6rem}
+#lk_f input[type=password]{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#lk_f input[hidden]{display:none}
+.lk_r{display:flex !important;flex-direction:row !important;gap:8px;justify-content:center;align-items:center;font-size:.9rem;color:var(--mute);white-space:nowrap}
+.lk_r input{width:auto !important;flex:0 0 auto;margin:0;padding:0}
+#lk_e{color:var(--negT);min-height:1.2em;font-weight:600}
 #who{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--tabon,var(--line));border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.08);cursor:pointer}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button,.mn button{font:inherit;font-size:.9rem;background:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -264,10 +281,11 @@ html[data-bunt="off"] .bgi::before{display:none}
 </head>
 <body>
 <div class="bgi" aria-hidden="true"><span style="left:6%;top:10%;font-size:34px;animation-delay:-0s;--r:-12deg">🪙</span><span style="left:88%;top:8%;font-size:40px;animation-delay:-2s;--r:10deg">💵</span><span class="lo" style="left:92%;top:38%;font-size:44px;animation-delay:-1s;--r:-8deg">💰</span><span style="left:4%;top:42%;font-size:38px;animation-delay:-3s;--r:14deg">💸</span><span style="left:10%;top:72%;font-size:36px;animation-delay:-1.5s;--r:-10deg">💳</span><span class="lo" style="left:84%;top:70%;font-size:30px;animation-delay:-0s;--r:16deg">🪙</span><span style="left:48%;top:92%;font-size:40px;animation-delay:-2.5s;--r:-6deg">🐷</span><span style="left:70%;top:90%;font-size:34px;animation-delay:-1s;--r:12deg">💵</span><span class="lo" style="left:30%;top:6%;font-size:26px;animation-delay:-3s;--r:8deg">🪙</span><span style="left:20%;top:88%;font-size:30px;animation-delay:-2s;--r:-14deg">💰</span><span style="left:60%;top:5%;font-size:28px;animation-delay:-1.2s;--r:10deg">💎</span><span class="lo" style="left:96%;top:86%;font-size:26px;animation-delay:-2.2s;--r:-9deg">🪙</span><span style="left:76%;top:56%;font-size:34px;animation-delay:-1.8s;--r:9deg">📚</span><span style="left:34%;top:60%;font-size:26px;animation-delay:-0.6s;--r:-8deg">✨</span><span class="lo" style="left:50%;top:30%;font-size:32px;animation-delay:-2.8s;--r:-10deg">✈️</span><span class="lo" style="left:16%;top:22%;font-size:30px;animation-delay:-1.4s;--r:12deg">🎁</span><span class="lo" style="left:66%;top:44%;font-size:32px;animation-delay:-3.2s;--r:-6deg">🏠</span><span style="left:24%;top:50%;font-size:30px;animation-delay:-0.8s;--r:-10deg">🌸</span><span style="left:58%;top:70%;font-size:32px;animation-delay:-2.1s;--r:12deg">🦋</span><span class="lo" style="left:42%;top:16%;font-size:28px;animation-delay:-1.6s;--r:-8deg">🎀</span><span style="left:90%;top:22%;font-size:30px;animation-delay:-2.6s;--r:9deg">⭐</span><span class="lo" style="left:8%;top:58%;font-size:30px;animation-delay:-1.1s;--r:-12deg">🍓</span><span class="lo" style="left:80%;top:80%;font-size:28px;animation-delay:-0.4s;--r:10deg">🧁</span><span class="lo" style="left:54%;top:48%;font-size:26px;animation-delay:-2.9s;--r:-6deg">💖</span><span style="left:36%;top:80%;font-size:28px;animation-delay:-1.9s;--r:8deg">🌷</span><span class="lo" style="left:70%;top:24%;font-size:26px;animation-delay:-3.3s;--r:-9deg">🌈</span><span style="left:14%;top:6%;font-size:28px;animation-delay:-0.3s;--r:10deg">🍀</span><span class="pt" style="left:8%;font-size:20px;--d:19s;--w:-2s">🌸</span><span class="pt" style="left:22%;font-size:16px;--d:24s;--w:-9s">🌷</span><span class="pt" style="left:38%;font-size:22px;--d:21s;--w:-5s">🌸</span><span class="pt" style="left:55%;font-size:18px;--d:26s;--w:-13s">🍃</span><span class="pt" style="left:70%;font-size:20px;--d:20s;--w:-7s">🌸</span><span class="pt" style="left:84%;font-size:16px;--d:23s;--w:-1s">🌷</span><span class="pt" style="left:93%;font-size:22px;--d:27s;--w:-15s">🌸</span><span class="pt" style="left:3%;font-size:18px;--d:22s;--w:-6s">🌸</span><span class="pt" style="left:15%;font-size:24px;--d:25s;--w:-11s">🌸</span><span class="pt" style="left:29%;font-size:16px;--d:19s;--w:-3s">🌸</span><span class="pt" style="left:46%;font-size:20px;--d:28s;--w:-17s">🌸</span><span class="pt" style="left:62%;font-size:22px;--d:21s;--w:-8s">🌸</span><span class="pt" style="left:77%;font-size:18px;--d:24s;--w:-14s">🌸</span><span class="pt" style="left:88%;font-size:24px;--d:26s;--w:-4s">🌸</span><span class="pt" style="left:97%;font-size:16px;--d:20s;--w:-10s">🌸</span><span class="pt" style="left:34%;font-size:20px;--d:23s;--w:-19s">🌸</span></div>
+<div id="lock" hidden><form id="lk_f" autocomplete="on"><div class="lk_i">🔐</div><h2 id="lk_t">Enter password</h2><p id="lk_m" class="meta"></p><input type="text" name="username" value="Fhaye & Mae" autocomplete="username" hidden><input id="lk_p" type="password" placeholder="Password" aria-label="Password"><input id="lk_p2" type="password" placeholder="Type it again" aria-label="Confirm password" autocomplete="new-password" hidden><label class="lk_r"><input id="lk_r" type="checkbox" checked> Remember this device</label><button id="lk_b" class="go" type="submit">Open 🔓</button><p id="lk_e" role="alert"></p></form></div>
 <main>
 <h1 id="ttl">Fhaye’s Money</h1>
 <p class="sub" id="subt">Fhaye’s everything money tracker shit plans</p>
-<label id="whow"><span>👤</span><select id="who" aria-label="Whose money"><option value="shared">Shared 💞</option><option value="fhaye">Fhaye</option><option value="mae">Mae</option></select></label>
+<div id="whow"><span>👤</span><select id="who" aria-label="Whose money"><option value="shared">Shared 💞</option><option value="fhaye">Fhaye</option><option value="mae">Mae</option></select><button id="lockb" type="button" title="Lock" aria-label="Lock">🔒</button><span id="sync" class="meta" role="status"></span></div>
 <div class="tabs" id="top"></div>
 <div class="tabs" id="tabs"></div>
 <div id="v"></div>
@@ -307,8 +325,8 @@ var OST={};if(PRO=="shared")[["fhaye","fhayes-money-v2"],["mae","fhayes-money-v2
 function linked(){var G={},keep=S,ks=SUBS;["fhaye","mae"].forEach(function(p){var st=OST[p];if(!st)return;try{S=JSON.parse(JSON.stringify(st));fix();S.goals.forEach(function(g){if(!g.sh)return;var k=g.name.trim().toLowerCase(),o=G[k]=G[k]||{name:g.name.trim(),b:0,c:0,by:[]},b=bal(g.id),c=svNet(cur,g.id,1);o.b+=b;o.c+=c;o.by.push((p=="mae"?"Mae ":"Fhaye ")+peso(b))})}catch(x){}S=keep;SUBS=ks});return Object.keys(G).map(function(k){return G[k]})}
 var SHS=null,SHC={},inSh=0;if(PRO!="shared"){try{var v0=localStorage.getItem("fhayes-money-v2-shared");if(v0)SHS=JSON.parse(v0)}catch(x){}}
 function shx(m){if(!SHS||inSh)return[];if(SHC[m])return SHC[m];var keep=S,ks=SUBS,r=[];inSh=1;try{S=JSON.parse(JSON.stringify(SHS));fix();r=entries(m).map(function(x){return{n:"💞 "+x.n,a:Math.round(x.a/2*100)/100,acc:"Shared · your half",d:x.d,k:"shx",c:x.c}})}catch(x){}inSh=0;S=keep;SUBS=ks;return SHC[m]=r}
-var DB=null,UID=null,UXL=null;function DOC(){return"data/users/"+UID+"/state2"+(PRO=="fhaye"?"":"-"+PRO)}
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}if(DB&&UID){try{DB.doc(DOC()).set(JSON.parse(JSON.stringify(S))).catch(function(){})}catch(x){}}}
+var UXL=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}if(typeof pushNow=="function")pushNow()}
 function pad(n){return(n<10?"0":"")+n}
 var nw=new Date(),td=nw.getFullYear()+"-"+pad(nw.getMonth()+1)+"-"+pad(nw.getDate());
 var sec="dash",itab="all",stab="dash",lf="all",cur=td.slice(0,7)<START?START:td.slice(0,7),tab="budget",ask="",day=td<START+"-01"?START+"-01":td,dper="m";
@@ -900,7 +918,42 @@ else if(a=="sim"){sim.n=val("sn");sim.a=val("sa");sim.d=val("sd")||td;if(sim.d<S
 if(a=="ux"&&PRO=="shared"&&UXL&&val("u_pb")){var pb=val("u_pb");S.spends.slice(UXL[0]).forEach(function(x){x.by=pb});S.subs.slice(UXL[1]).forEach(function(x){x[6]=pb});S.pl.slice(UXL[2]).forEach(function(x){x.by=pb});S.sv.slice(UXL[3]).forEach(function(x){if(x.t=="d")x.by=pb})}UXL=null;
 note=a=="ux"?"Added ✓":"";save();render()});
 render();
-(async function(){try{var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return;var id=await u.id();if(!id)return;UID=id;DB=d;var sn=await d.doc(DOC()).get();if(PRO!="shared"){try{var ss=await d.doc("data/users/"+id+"/state2-shared").get();if(ss.exists){SHS=JSON.parse(JSON.stringify(ss.data()));SHC={};render()}}catch(x){}}if(PRO=="shared"){for(var q of [["fhaye",""],["mae","-mae"]]){try{var os=await d.doc("data/users/"+id+"/state2"+q[1]).get();if(os.exists)OST[q[0]]=JSON.parse(JSON.stringify(os.data()))}catch(x){}}}if(sn.exists){S=JSON.parse(JSON.stringify(sn.data()));fix();try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}render()}else{save();if(PRO=="shared")render()}}catch(x){}})();
+/* ---- Password lock + encrypted sync across devices (Firebase Firestore) ---- */
+var VK={fhaye:"fhayes-money-v2",mae:"fhayes-money-v2-mae",shared:"fhayes-money-v2-shared"},LKEY=null,COL=null,DEV=Math.random().toString(36).slice(2),pendR=0,pushT=null;
+function b64(u){u=new Uint8Array(u);var s="",i;for(i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function ub64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function derive(pw,salt){var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:ub64(salt),iterations:250000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},true,["encrypt","decrypt"])}
+async function enc(o){var iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},LKEY,new TextEncoder().encode(JSON.stringify(o)));return{iv:b64(iv),ct:b64(ct)}}
+async function dec(d){var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(d.iv)},LKEY,ub64(d.ct));return JSON.parse(new TextDecoder().decode(pt))}
+function lsg(k){try{return localStorage.getItem(k)}catch(x){return null}}
+function lss(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(x){}}
+function ssg(k){try{return sessionStorage.getItem(k)}catch(x){return null}}
+function sss(k,v){try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(x){}}
+function tmo(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
+function stat(t){var el=document.getElementById("sync");if(el)el.textContent=t}
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function fsInit(){var C=window.MONEY_FIREBASE;if(!C||!C.projectId)return null;try{var v="https://www.gstatic.com/firebasejs/10.12.2/";await loadJs(v+"firebase-app-compat.js");await loadJs(v+"firebase-firestore-compat.js");if(!firebase.apps.length)firebase.initializeApp(C);return firebase.firestore().collection(C.collection||"money-vault")}catch(x){return null}}
+function rr(){var a=document.activeElement;if(a&&a.closest&&a.closest("#v")&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){pendR=1;return}render()}
+document.addEventListener("focusout",function(){if(pendR)setTimeout(function(){if(pendR){pendR=0;rr()}},50)});
+function pushNow(){if(!COL||!LKEY)return;clearTimeout(pushT);pushT=setTimeout(async function(){try{var d=await enc(S);d.t=Date.now();d.by=DEV;await COL.doc(PRO).set(d);stat("☁️ Synced")}catch(x){stat("⚠️ Not synced yet")}},400)}
+function applyRemote(p,o){lss(VK[p],JSON.stringify(o));if(p==PRO){S=o;fix()}else if(PRO=="shared"){OST[p]=o}else if(p=="shared"){SHS=o;SHC={}}else return;rr()}
+function startSync(){if(!COL){stat(window.MONEY_FIREBASE&&window.MONEY_FIREBASE.projectId?"⚠️ Offline · saved on this device":"📱 This device only");return}
+stat("☁️ Syncing…");
+["fhaye","mae","shared"].forEach(function(p){COL.doc(p).onSnapshot(async function(sn){if(!sn.exists){if(p==PRO)pushNow();return}if(sn.metadata.hasPendingWrites)return;var d=sn.data();if(d.by==DEV)return;try{applyRemote(p,await dec(d));stat("☁️ Synced")}catch(x){stat("⚠️ Can’t read synced data (password changed?)")}},function(){stat("⚠️ Offline · saved on this device")})})}
+function lockUI(mode,err){var L=document.getElementById("lock");L.hidden=false;var c=mode=="create";document.getElementById("lk_t").textContent=c?"Create a password":"Enter password";document.getElementById("lk_m").textContent=c?"Pick a password for Fhaye & Mae. Everyone who opens the link will need it, and it can’t be recovered if you forget it.":"This money tracker is private. Enter the password to open it.";document.getElementById("lk_p2").hidden=!c;document.getElementById("lk_e").textContent=err||"";document.getElementById("lk_b").textContent=c?"Create & open 🔓":"Open 🔓";var p=document.getElementById("lk_p");p.autocomplete=c?"new-password":"current-password";setTimeout(function(){p.focus()},50)}
+function askPw(meta){return new Promise(function(done){var mode=meta?"enter":"create";lockUI(mode);var f=document.getElementById("lk_f");f.onsubmit=async function(ev){ev.preventDefault();var pw=document.getElementById("lk_p").value,b=document.getElementById("lk_b");if(!pw){lockUI(mode,"Type the password.");return}
+if(mode=="create"){if(pw.length<6){lockUI(mode,"Use at least 6 characters.");return}if(pw!==document.getElementById("lk_p2").value){lockUI(mode,"The two passwords don’t match.");return}}
+b.disabled=true;b.textContent="Checking…";try{if(mode=="create"){if(COL){var rm=await tmo(COL.doc("meta").get(),8000);if(rm&&rm.exists){meta=rm.data();lss("money-meta",JSON.stringify(meta));mode="enter";b.disabled=false;lockUI(mode,"A password was already set on another device. Enter that one.");return}}
+var salt=b64(crypto.getRandomValues(new Uint8Array(16)));LKEY=await derive(pw,salt);meta={salt:salt,check:await enc({ok:1})};lss("money-meta",JSON.stringify(meta));if(COL)COL.doc("meta").set(meta).catch(function(){})}
+else{LKEY=await derive(pw,meta.salt);await dec(meta.check)}}catch(x){LKEY=null;b.disabled=false;lockUI(mode,"Wrong password. Try again.");document.getElementById("lk_p").value="";return}
+var raw=b64(await crypto.subtle.exportKey("raw",LKEY));sss("money-key",raw);lss("money-key",document.getElementById("lk_r").checked?raw:null);b.disabled=false;done()}})}
+document.getElementById("lockb").addEventListener("click",function(){sss("money-key",null);lss("money-key",null);location.reload()});
+(async function(){stat("");COL=await tmo(fsInit(),10000);var meta=null;try{meta=JSON.parse(lsg("money-meta"))}catch(x){}
+if(COL){var m=await tmo(COL.doc("meta").get().catch(function(){return null}),8000);if(m&&m.exists){if(!meta||meta.salt!=m.data().salt)sss("money-key",null);meta=m.data();lss("money-meta",JSON.stringify(meta))}else if(m&&meta){COL.doc("meta").set(meta).catch(function(){})}}
+var rk=ssg("money-key")||lsg("money-key");if(rk&&meta){try{LKEY=await crypto.subtle.importKey("raw",ub64(rk),"AES-GCM",true,["encrypt","decrypt"]);await dec(meta.check)}catch(x){LKEY=null;sss("money-key",null);lss("money-key",null)}}else LKEY=null;
+if(!LKEY)await askPw(meta);
+document.getElementById("lock").hidden=true;document.documentElement.classList.remove("locked");render();startSync()})();
+
 })();
 </script>
 <script>
