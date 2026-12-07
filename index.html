@@ -370,7 +370,7 @@ function expPie(es){var g={},tot=0;es.forEach(function(x){var k=x.k=="sub"?"Subs
 function viewDash(){
 var c=calc(cur),by={},bi=loanIn(cur),bt=sumf(bi,function(x){return x.a}),bpd=bi.length>0&&bi.every(isBP);
 entries(cur).forEach(function(x){by[x.acc]=(by[x.acc]||0)+x.a});
-var SH=PRO=="shared",h=nav()+(SH?addHint("exp"):"")+(SH?'<div class="sum" style="grid-template-columns:1fr"><div><b>'+peso(c.sp)+'</b><span>Spent this month'+(bt?" (incl. "+peso(bt)+" borrowed)":"")+'</span></div></div>':'<div class="sum"><div><b>'+peso(c.av)+'</b><span>Available'+(c.c?" ("+peso(c.c)+" carried)":"")+'</span></div><div><b>'+peso(c.sp)+'</b><span>Spent'+(bt?" (incl. "+peso(bt)+" borrowed)":"")+'</span></div><div><b class="'+cls(c.l)+'">'+peso(c.l)+'</b><span>Left</span></div></div>');
+var SH=PRO=="shared",h=nav()+(SH?'<div class="sum" style="grid-template-columns:1fr"><div><b>'+peso(c.sp)+'</b><span>Spent this month'+(bt?" (incl. "+peso(bt)+" borrowed)":"")+'</span></div></div>':'<div class="sum"><div><b>'+peso(c.av)+'</b><span>Available'+(c.c?" ("+peso(c.c)+" carried)":"")+'</span></div><div><b>'+peso(c.sp)+'</b><span>Spent'+(bt?" (incl. "+peso(bt)+" borrowed)":"")+'</span></div><div><b class="'+cls(c.l)+'">'+peso(c.l)+'</b><span>Left</span></div></div>')+(SH?addHint("exp"):"");
 var x0=st(cur);if(!SH)h+='<p class="meta">Income this month '+peso(x0.i)+' · '+peso(x0.l)+' left after expenses and savings.</p>';
 h+=expPie(entries(cur).concat(bi.map(function(x){return{k:"bor",a:x.a,c:x.l.cat||"Borrowed"}})));h+='<h2>'+(SH?"By type":"By account")+'</h2><ul>'+(Object.keys(by).map(function(k){var pd=S.paid[cur+"|"+k];return'<li class="'+(pd?"done":"")+'"><div><div class="nm">'+e(k)+'</div><div class="meta">'+(SH?"":(DUE[k]?"Due every "+ord(DUE[k])+" · ":"")+(pd?"✓ Paid":"Not paid yet"))+'</div></div><div class="r">'+peso(by[k])+(DUE[k]?otb(cur):"")+'</div></li>'}).join("")+(bi.length?'<li class="'+(bpd?"done":"")+'"><div><div class="nm">Borrowed</div><div class="meta">Due every 15th · '+(bpd?"✓ Paid":"Not paid yet")+'</div></div><div class="r">'+peso(bt)+otb(cur)+'</div></li>':"")||'<li class="empty">No spending this month.</li>')+'</ul>';
 if(!SH)h+=budBox();return h}
@@ -696,10 +696,10 @@ var h=pnav()+sc3([peso(sumf(occ,function(o){return o.a})),"This month","pos"],[p
 h+='<h2>'+e(x.name)+' · '+freq(x).toLowerCase()+'</h2><ul>'+(occ.map(function(o){return payRows(o,!Y())}).join("")||'<li class="empty">No pays this month.</li>')+'</ul>';
 var ek="in:"+x.id;return h+'<h2>Source</h2><ul>'+(edt==ek?editForm(ek):lr(e(x.name),freq(x)+" · first pay "+dt(x.date),peso(x.amt),xbtn(ek)))+'</ul>'}
 
-function viewSavDash0(){var ms=mset(),owed=0,tot=0,h=pnav()+(PRO=="shared"?addHint("sav"):""),LK=null,SG=PRO!="shared"?shGoals():[];
+function viewSavDash0(){var ms=mset(),owed=0,tot=0,h=pnav(),LK=null,SG=PRO!="shared"?shGoals():[];
 S.goals.forEach(function(g){var o=goalPaid(g.id);owed+=o;tot+=bal(g.id)});
 if(LK){tot+=sumf(LK,function(x){return x.b})}
-h+=sc3([peso(tot),"In savings","pos"],[peso(sumf(ms,function(m){return svNet(m,undefined,1)})+(LK&&!Y()?sumf(LK,function(x){return x.c}):0)),"Saved this month"],[peso(owed),"Paid to loans"]);
+h+=sc3([peso(tot),"In savings","pos"],[peso(sumf(ms,function(m){return svNet(m,undefined,1)})+(LK&&!Y()?sumf(LK,function(x){return x.c}):0)),"Saved this month"],[peso(owed),"Paid to loans"])+(PRO=="shared"?addHint("sav"):"");
 if(SG.length)h+='<h2>💞 Shared savings</h2><ul>'+SG.map(function(x){return lr("💞 "+e(x.name),"Your part "+peso(x.mine)+(x.c?" · "+(x.c>0?"+":"")+peso(x.c)+" this month":""),peso(x.b))}).join("")+'</ul><p class="meta">From the Shared profile. Add or take out money there and it shows up here. Not counted in your own savings total.</p>';
 h+='<h2>Goals</h2><ul>'+(S.goals.map(function(g){var o=goalPaid(g.id),b=bal(g.id),c=sumf(ms,function(m){return svNet(m,g.id,1)});return lr(e(g.name),(c>0?"+":"")+peso(c)+" this month"+(o>0?" · "+peso(o)+" paid to loans":""),peso(b),ob("savings",g.id))}).join("")||'<li class="empty">No goals yet.</li>')+'</ul>';
 if(Y())return h+'<h2>By month</h2><ul>'+ms.map(function(m){return lr(mname(m),"",peso(svNet(m,undefined,1)),'<button class="del" data-a="gm" data-i="'+m+'">Open</button>')}).join("")+'</ul>';
@@ -768,7 +768,7 @@ function ddown(o){var k=rk(o);return'<details class="dd"'+(openA[k]?" open":"")+
 function viewLedger(){if(lf=="add")return addForm();
 var rs=ledger(cur).filter(function(x){return inP(x.d)&&(lf=="all"||x.t==lf||(lf=="Expenses"&&(x.t=="Borrowed"||x.t=="Loan")))});
 var inc=sumf(incFor(cur).filter(function(o){return inP(o.d)}),function(x){return x.a}),ex=sumf(entries(cur).filter(function(x){return inP(x.d)}),function(x){return x.a}),bo=sumf(loanIn(cur).filter(function(x){return inP(x.d)}),function(x){return x.a}),lp=sumf(S.pays.filter(function(x){return inP(x.date)}),function(x){return x.amt});
-var h=nav()+(PRO=="shared"?addHint(lf=="Savings"?"sav":lf=="Loan"?"loan":"exp"):"")+(PRO=="shared"?'<div class="sum" style="grid-template-columns:repeat(2,1fr)"><div><b>'+peso(ex)+'</b><span>Expenses spent</span></div><div><b>'+peso(lp)+'</b><span>Loan</span></div></div>':sc4([peso(inc),"Income","pos"],[peso(ex),"Expenses spent"],[peso(bo),"Borrowed"],[peso(lp),"Loan"]));
+var h=nav()+(PRO=="shared"?'<div class="sum" style="grid-template-columns:repeat(2,1fr)"><div><b>'+peso(ex)+'</b><span>Expenses spent</span></div><div><b>'+peso(lp)+'</b><span>Loan</span></div></div>':sc4([peso(inc),"Income","pos"],[peso(ex),"Expenses spent"],[peso(bo),"Borrowed"],[peso(lp),"Loan"]))+(PRO=="shared"?addHint(lf=="Savings"?"sav":lf=="Loan"?"loan":"exp"):"");
 if(lf!="all")h+='<div style="text-align:right;margin:4px 0">'+ob("txns","all")+'</div>';
 return h+(PRO=="shared"?"":rcvLine([cur])+pendSummary())+'<h2>Transactions</h2><ul>'+(rs.map(function(x){if(x.ek&&edt==x.ek)return editForm(x.ek);
 if(x.py||x.bk)return'<li class="'+(x.pd?"done":"")+'"><div><div class="nm">'+e(x.n)+'<span class="tag">'+x.t+'</span></div><div class="meta">'+fd(x.d)+" · "+e(x.m)+(x.bk?(x.pd?" · paid":" · not paid yet"):"")+'</div></div><div class="r">-'+peso(-x.a)+(x.ek?xbtn(x.ek):"")+'</div></li>';
