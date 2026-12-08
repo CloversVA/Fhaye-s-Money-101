@@ -299,6 +299,8 @@ html[data-bunt="off"] .bgi::before{display:none}
 .alr{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-bottom:6px;align-items:center}.alr input,.alr select{padding:8px;min-width:0}
 .gbar{height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px;overflow:hidden;min-width:120px}.gbar i{display:block;height:100%;border-radius:4px;background:var(--pk,#e91e63)}
 li.grp{display:block;background:none;border:0;box-shadow:none;padding:6px 4px 0;font-size:.78rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}li.grp::before,li.grp::after{display:none}
+#hdr{position:sticky;top:0;z-index:30;padding:10px 0 8px}#hdr::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:var(--hh,64px);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .2s;pointer-events:none}body.scr #hdr::before{opacity:1;box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){#hdr{top:0;padding:24px 0 16px;margin-top:-24px}.sub#subt{position:sticky;top:0;z-index:31;padding:24px 0 16px;margin-top:-24px}#top{top:120px}}
 </style>
 </head>
 <body>
@@ -320,7 +322,7 @@ pm.querySelectorAll("[data-p]").forEach(function(b){var on=b.dataset.p==PRO;b.se
 function tog(o){pm.hidden=!o;pb.setAttribute("aria-expanded",o)}
 pb.addEventListener("click",function(ev){ev.stopPropagation();tog(pm.hidden)});
 document.addEventListener("click",function(ev){if(!pm.hidden&&!ev.target.closest("#pwrap"))tog(false)});
-document.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&!pm.hidden){tog(false);pb.focus()}});
+document.addEventListener("keydown",function(ev){if(ev.key=="Escape"&&!pm.hidden){tog(false);pb.focus()}});function scr(){var y=window.scrollY||0,h=document.getElementById("hdr"),st=document.getElementById("subt");document.body.classList.toggle("scr",y>8);if(h){var hb=h.getBoundingClientRect().bottom,sb=st&&getComputedStyle(st).position=="sticky"?st.getBoundingClientRect().bottom:0;document.body.style.setProperty("--hh",Math.max(hb,sb)+"px");if(st){if(getComputedStyle(st).position=="sticky")st.style.top=Math.round((h.offsetHeight-st.offsetHeight)/2)+"px";else st.style.top=""}}}window.addEventListener("resize",scr);window.addEventListener("scroll",scr,{passive:true});scr();
 pm.addEventListener("click",function(ev){var b=ev.target.closest("[data-p]");if(!b)return;tog(false);if(b.dataset.p==PRO)return;try{localStorage.setItem("money-profile-switch",b.dataset.p)}catch(x){}location.reload()});var TT=PRO=="shared"?"Our Money":NAME+"’s Money";document.getElementById("ttl").textContent=TT;document.getElementById("subt").textContent=PRO=="shared"?"Fhaye & Mae’s shared expenses, loans & savings":NAME+"’s everything money tracker shit plans";document.title=TT;document.documentElement.style.setProperty("--who",JSON.stringify(NAME));})();
 var K=PRO=="fhaye"?"fhayes-money-v2":"fhayes-money-v2-"+PRO,START="2026-12",MINM="2025-01",BUD=3000,CARRY=0;
 var DUE={},BILL={},ACC=[],ADEB={},CRED=[],acE="";
