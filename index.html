@@ -298,6 +298,7 @@ html[data-bunt="off"] .bgi::before{display:none}
 .tkbar{display:flex;justify-content:flex-end;gap:14px;margin:-4px 2px 6px}.tkbar .del{display:inline-block;font-weight:700}
 .alr{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-bottom:6px;align-items:center}.alr input,.alr select{padding:8px;min-width:0}
 .gbar{height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px;overflow:hidden;min-width:120px}.gbar i{display:block;height:100%;border-radius:4px;background:var(--pk,#e91e63)}
+li.grp{display:block;background:none;border:0;box-shadow:none;padding:6px 4px 0;font-size:.78rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}li.grp::before,li.grp::after{display:none}
 </style>
 </head>
 <body>
@@ -806,7 +807,7 @@ else if(f=="Income"){return incPend()}
 else if(f=="Savings"){q=pPlan(function(l){return typeof l[2]=="number"},function(l){return gname(l[2])||"Removed goal"});rows=q.h;p=q.p}
 else if(f=="Family"){q=pPlan(function(l){return l[2]=="Family"},function(){return"Family"});rows=q.h;p=q.p}
 else return"";
-if(f=="all"){rows=rows+incRows().h;p=null}
+if(f=="all"){var ih=incRows().h;rows=(rows&&ih?'<li class="grp">💸 Expenses</li>'+rows:rows)+(ih?(rows?'<li class="grp">💰 Income</li>':"")+ih:"");p=null}
 return'<h2>Pending by account'+(p!==null?" · "+peso(p):"")+'</h2><ul>'+(rows||'<li class="empty">Nothing pending.</li>')+'</ul>'+(dn||f=="all"?doneSec(dn,f=="all"):"")}
 function addd(d,k){var t=new Date(d+"T00:00:00");t.setDate(t.getDate()+k);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
 function inP(d){return d.slice(0,7)==cur}
