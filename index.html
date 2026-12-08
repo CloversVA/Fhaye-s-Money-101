@@ -833,7 +833,7 @@ function cardsHtml(){return'<h2>Cards &amp; PayLater · '+mname(cur)+'</h2><ul>'
 var EMP='<li class="empty">Nothing this month.</li>';
 function viewAcDash(){var ib=incBal(),en=expNames(),eb=sumf(en,acBal),sb=gtBal(),tot=ib+eb+sb,f=incFlow(cur),cd=sumf(CRED,function(k){return sumf(stEnt(k,cur),function(x){return x.a})});
 var h=nav()+sc3([peso(tot),"Total across accounts",cls(tot)],[peso(f.r),"Income received"],[peso(cd),"Cards due"]);
-h+='<h2>Accounts</h2><ul>'+lr("Income",acSub("inc","BPI"),'<span class="'+cls(ib)+'">'+peso(ib)+'</span>',ob("accts","inc"))+lr("Expenses",acSub("exp",en.map(function(n){return e(n)+" "+peso(acBal(n))}).join(" · ")),'<span class="'+cls(eb)+'">'+peso(eb)+'</span>',ob("accts","exp"))+lr("Savings",acSub("sav","GoTyme"),peso(sb),ob("accts","sav"))+lr("Loan",acSub("loan","Still to pay"),'<span class="'+(loanOwed()>0?"neg":"pos")+'">'+peso(Math.max(loanOwed(),0))+'</span>',ob("accts","loan"))+'</ul>';
+h+='<h2>Accounts</h2><ul>'+lr("Income","",'<span class="'+cls(ib)+'">'+peso(ib)+'</span>',ob("accts","inc"))+lr("Expenses","",'<span class="'+cls(eb)+'">'+peso(eb)+'</span>',ob("accts","exp"))+lr("Savings","",peso(sb),ob("accts","sav"))+lr("Loan","",'<span class="'+(loanOwed()>0?"neg":"pos")+'">'+peso(Math.max(loanOwed(),0))+'</span>',ob("accts","loan"))+'</ul>';
 if(f.w>0||f.u>0)h+='<h2>To do in '+mname(cur)+'</h2><ul>'+(f.w>0?lr("Not received yet","Tick Received in Transactions when it arrives",peso(f.w),ob("txns","all")):"")+(f.u>0?lr("Received, not allocated","Tick Allocated in Transactions once you have sent it on",peso(f.u),ob("txns","all")):"")+'</ul>';
 return h+acEditor()}
 var asE="";
