@@ -799,8 +799,9 @@ function incDone(){var L=incFor(cur).filter(function(o){return pLines(o).every(f
 function incDoneRows(){return incFor(cur).filter(function(o){return pLines(o).every(function(y){var q=lst(o,y.n);return q.r&&q.a})}).map(function(o){return lr(e(o.n),fd(o.d)+" · "+pLines(o).map(function(y){return e(y.n)+" "+peso(y.a)}).join(" · "),'<span class="pos">✓ '+peso(rAmt(o))+'</span>')}).join("")}
 function doneSec(x,inc){var h=x+(inc?incDoneRows():"");return h?'<h2>Completed</h2><ul>'+h+'</ul>':""}
 function incPend(){var r=incRows();return'<h2>Pending per account'+(r.h?" · "+peso(r.t):"")+'</h2><ul>'+(r.h||'<li class="empty">Nothing pending.</li>')+'</ul>'+doneSec("",1)}
+function pShared(){var r={h:"",d:"",p:0},D=PRO=="shared"?null:shDue({a:cur+"-01",b:cur+"-31"});if(!D)return r;D.rows.forEach(function(x){var rw=tickRow(x.key,"💞 "+x.n,"Shared "+x.k.toLowerCase()+" · "+fd(x.d)+(x.full?" · you pay the full amount":x.each?" · pay your part directly":"")+(x.to?" · ➡️ Send to "+e(x.to):""),peso(x.a),x.done,"shp");if(x.done)r.d+=rw;else{r.h+=rw;r.p+=x.a}});return r}
 function pendSummary(){var f=lf,rows="",p=null,a,q,w,dn="";
-if(f=="all"||f=="Expenses"){a=pCards();var b=pLoan(),c=pBor();rows=a.h+b.h+c.h;dn=a.d+b.d+c.d;p=a.p+b.p+c.p}
+if(f=="all"||f=="Expenses"){a=pCards();var b=pLoan(),c=pBor(),d=pShared();rows=a.h+b.h+c.h+d.h;dn=a.d+b.d+c.d+d.d;p=a.p+b.p+c.p+d.p}
 else if(f=="Income"){return incPend()}
 else if(f=="Savings"){q=pPlan(function(l){return typeof l[2]=="number"},function(l){return gname(l[2])||"Removed goal"});rows=q.h;p=q.p}
 else if(f=="Family"){q=pPlan(function(l){return l[2]=="Family"},function(){return"Family"});rows=q.h;p=q.p}
