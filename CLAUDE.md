@@ -74,7 +74,7 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   builder (payCards), so they always match; Shared uses the same groups (owList).
 - Order of payment cards: solo expenses (cash/debit, cards, Borrowed paybacks) →
   solo loans → shared expenses (your own share, then send to the other person's
-  accounts, then "You paid (shared)") → shared loans → "<other> pays you". Same in
+  accounts) → shared loans → "<other> pays you". Same in
   the Shared profile's Who owes who (shared loans after expenses). A solo loan is
   in a dropdown even when alone.
 - Transactions: completed expenses stay in place (no "Completed" section). Income:
@@ -103,6 +103,11 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   (own "🐷 Borrowed" heading when loans are there too) and leaves Expenses → Bills,
   which gets a "✅ Completed borrowed" row instead. Borrowed cards read
   "Borrowed · Dec 2026 – Nov 2027 · Next due Dec 15 · Pending", dropdown "Items".
+- A shared purchase you paid for both with cash/debit: your share shows inside the
+  "🛍️ <account> · Paid when bought" card of the account the money left (the one
+  Accounts deducts it from, shAcc), as "Shared · you paid for both · your share ·
+  💞 <other> pays you ₱X". The other person's share stays in "<other> pays you".
+  There is no "You paid (shared)" group. Display only: balances are unchanged.
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
