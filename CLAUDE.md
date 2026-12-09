@@ -12,7 +12,8 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Payments / who owes who / pending lists:
   - Always group by the account the money is sent to, with an **Items** dropdown,
     even when there is only one item.
-  - Shared-loan groups come first, then other send-to groups, then "<other> owes you".
+  - Order (owner's sequence): solo expenses → solo loans → shared expenses →
+    shared loans → what you receive from the other person.
   - The tick box is on the group card (ticks every item in it). When a group has
     more than one item, each item also gets a mini tick (shared, Borrowed, loans)
     and its own "📎 Add proof"; the group then has no proof button. Card bills
@@ -71,10 +72,11 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   the Items dropdown the item title is what it's for, the subtitle is date · kind.
   Never "1 item" / "3 items" in subtitles. Dashboard and Transactions use the same
   builder (payCards), so they always match; Shared uses the same groups (owList).
-- Order of payment cards: solo (cash/debit, then cards) → Borrowed paybacks →
-  solo loans → shared loan → your own shared share → send to the other person's
-  accounts → "<other> pays you". Solo always above shared; sending to others below
-  sending to own. A solo loan is in a dropdown even when alone.
+- Order of payment cards: solo expenses (cash/debit, cards, Borrowed paybacks) →
+  solo loans → shared expenses (your own share, then send to the other person's
+  accounts, then "You paid (shared)") → shared loans → "<other> pays you". Same in
+  the Shared profile's Who owes who (shared loans after expenses). A solo loan is
+  in a dropdown even when alone.
 - Transactions: completed expenses stay in place (no "Completed" section). Income:
   upcoming on top, received at the bottom of the section, green like paid items.
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
