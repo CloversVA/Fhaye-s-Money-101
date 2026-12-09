@@ -45,9 +45,11 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
     Loans never touch the expenses budget.
 - Warn before anything would make a goal negative (adds and edits of Borrowed,
   savings withdrawals, loans paid from a goal) and let the user choose to go ahead.
-  Judge it month by month into the future, counting planned allocations not yet
-  sent, scheduled savings, paybacks and loan payments still to come (fwDelta);
-  warn only if the projected balance dips below zero.
+  Judge it day by day (negPath): on the purchase date count only allocations
+  planned on or before that day, then follow every later allocation, scheduled
+  saving, payback, loan payment and later-dated borrow on its own date. Warn
+  only if the balance dips below zero; say on which date and when the next
+  planned allocation comes.
 - Open buttons (own profile): Dashboard → Transactions (right tab); section
   Overview → its tab → back to Transactions. Shared: Dashboard → section
   overview → its tab → your own profile. Category/account Opens keep their filter.
