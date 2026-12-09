@@ -94,6 +94,9 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Accounts → "✏️ Manage accounts" starts with "Income, Expenses and Savings" (Edit:
   Income/Savings names, which accounts hold expenses money), then "Your accounts".
   The Accounts list above it only shows them.
+- Starting balances (Accounts, Expenses tab): "＋ Add an account" adds a new expenses
+  account with its starting balance (also adds it to Expenses); ✕ removes one from
+  Expenses (balance kept). Typed numbers are kept when adding/removing.
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
