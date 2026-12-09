@@ -126,6 +126,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   "Nudged · again" once used today). It saves {to, dest, keys} in the sender's
   S.nudges and buzzes the other's ntfy channel. The other sees "🔔 Reminders" at
   the top of their dashboard until they tap OK or tick those items.
+- New shared items: adding a shared expense, subscription, installment or loan in
+  Shared logs it in the shared doc (S.addLog, adder = money-who) and buzzes the
+  other's ntfy channel. The other sees "🔔 New shared from <adder>" on their
+  dashboard ("your share ₱X", or "you paid · <adder> owes you ₱X") until "✓ Got it".
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
