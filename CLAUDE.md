@@ -13,7 +13,11 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   - Always group by the account the money is sent to, with an **Items** dropdown,
     even when there is only one item.
   - Shared-loan groups come first, then other send-to groups, then "<other> owes you".
-  - The tick box is on the group card (ticks every item in it), not on items inside.
+  - The tick box is on the group card (ticks every item in it). When a group has
+    more than one item, each item also gets a mini tick (shared, Borrowed, loans)
+    and its own "📎 Add proof"; the group then has no proof button. Card bills
+    (Maya, Shopee PayLater) are paid as one bill: group tick only. Single-item
+    groups keep tick and proof on the group card only.
   - Count later months when the user views them. Never add a "<other> will pay
     you · coming up" card (the owner rejected it).
   - Show the "📷 QR" button on every send-to group whose account has a saved QR
