@@ -79,6 +79,14 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Ticked card bills and Borrowed paybacks come out of the expenses account (shAcc)
   in Accounts, so Accounts balances follow the Expenses tab.
 - Zero-share shared items never count as pending items of yours.
+- Installment plan cards (Expenses → Bills) use the same format: plan name, then
+  "💳 Shopee PayLater · Dec 2026 – Feb 2027 · Next due Dec 15 · Pending". No counts.
+- Credit card bought in full, paid from savings (e.g. future BPI CC): record it as a
+  Loan with "Pay in full (one payment)" (or installments), paid from a goal, and
+  "Send payments to" = the card ("💳 BPI CC (your card)" lists the user's own
+  credit cards except Shopee PayLater and the subscription card). Payments then
+  fall on that card's due date after its billing day, and the card shows as
+  "💳 BPI CC · Loan · card bill paid from savings". Never in the expenses budget.
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
