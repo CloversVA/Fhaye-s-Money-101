@@ -43,8 +43,19 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   - Loan = paid from SAVINGS. The Loan form's "Where the money comes from" can be a
     lender/store or "🐷 Take the full amount from" another goal (lg = lender goal).
     Loans never touch the expenses budget.
+  - Loan from a lender or store: also pick "Send payments to" (l.to). Options are
+    the lenders already used (shared + solo loans, e.g. Tito’s Maribank) plus
+    "✏️ Somewhere else…", which adds a new one. Payments group by that send-to
+    account with the 📷 QR button.
+- QR codes for accounts that are neither Fhaye’s nor Mae’s (lenders) are uploaded
+  in Shared → Loans ("📷 QR codes for other accounts") and stored in the shared doc.
 - Warn before anything would make a goal negative (adds and edits of Borrowed,
   savings withdrawals, loans paid from a goal) and let the user choose to go ahead.
+  Judge it day by day (negPath): on the purchase date count only allocations
+  planned on or before that day, then follow every later allocation, scheduled
+  saving, payback, loan payment and later-dated borrow on its own date. Warn
+  only if the balance dips below zero; say on which date and when the next
+  planned allocation comes.
 - Open buttons (own profile): Dashboard → Transactions (right tab); section
   Overview → its tab → back to Transactions. Shared: Dashboard → section
   overview → its tab → your own profile. Category/account Opens keep their filter.
