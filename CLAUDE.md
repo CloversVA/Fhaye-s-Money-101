@@ -93,6 +93,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   <date> · ➡️ send-to · Monthly Jun – Nov 2026", Items with each payment. The Shared
   dashboard Loans list adds a "✅ Completed loans" row. Unticking moves it back.
   Loan rows say "Paid in full" / "Monthly <first> – <last>", never "6 installments".
+- Completed Borrowed (every payback ticked) also goes to Loan → "✅ Completed"
+  (own "🐷 Borrowed" heading when loans are there too) and leaves Expenses → Bills,
+  which gets a "✅ Completed borrowed" row instead. Borrowed cards read
+  "Borrowed · Dec 2026 – Nov 2027 · Next due Dec 15 · Pending", dropdown "Items".
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
