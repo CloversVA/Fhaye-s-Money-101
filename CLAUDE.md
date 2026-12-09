@@ -17,7 +17,12 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   - Show what the other person will pay you next ("coming up"), and count later
     months when the user views them.
 - Paid things are obvious at a glance: green tint, green left edge, "✓ Paid" pill
-  ("✓ All paid" on groups), in every theme.
+  ("✓ All paid" on groups), in every theme. When a group is all paid, only the
+  smaller inner cards in its dropdown are full green; the outer card stays plain.
+- Ticks must change the numbers: "Still to pay" counts card bills (Shopee PayLater,
+  Maya, subscriptions) and Borrowed paybacks, and ticking them lowers it. Borrowed
+  rows are tickable (paid from the goal). Cash/debit spends are "Paid when bought"
+  (no tick). Unticking restores everything.
 - Installments: Edit and Delete only on the plan (main transaction). Monthly rows
   only get Open (in Transactions: "View plan").
 - Shared savings never create a payment or anything owed (including starting
