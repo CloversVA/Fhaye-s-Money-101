@@ -87,6 +87,12 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   credit cards except Shopee PayLater and the subscription card). Payments then
   fall on that card's due date after its billing day, and the card shows as
   "💳 BPI CC · Loan · card bill paid from savings". Never in the expenses budget.
+- Completed loans (every payment ticked; in Shared, both people's ticks) leave the
+  active lists and counts and move to Loan → "✅ Completed" (tab shown only when
+  there is one), like Savings → Completed goals: green all-paid card, "Completed
+  <date> · ➡️ send-to · Monthly Jun – Nov 2026", Items with each payment. The Shared
+  dashboard Loans list adds a "✅ Completed loans" row. Unticking moves it back.
+  Loan rows say "Paid in full" / "Monthly <first> – <last>", never "6 installments".
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
