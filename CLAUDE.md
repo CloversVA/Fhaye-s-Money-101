@@ -29,8 +29,16 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   balances). A deposit counts as whoever added it; "both" = each person's amount.
 - If you have no share in a shared item, show it as "<other> pays you", never as
   a ₱0 expense of yours.
-- Borrowed: offer "Borrow the full amount from" another goal only when the chosen
-  goal's balance can't cover the amount.
+- Borrowed has two kinds:
+  - Paid back from expenses (stays in Borrowed): the full amount leaves the goal
+    now; monthly paybacks count in the budget and Still to pay; each tick puts
+    the money back into the goal. "Borrow from savings" when an expense account
+    is short also asks how many months to pay it back from expenses (those
+    paybacks are in Still to pay but not counted in the budget a second time).
+  - Paid back from another savings goal: it is a loan between goals (S.loans with
+    lg = lender goal). It shows in Loans, not in the expenses budget.
+- Warn before anything would make a goal negative (adds and edits of Borrowed,
+  savings withdrawals, loans paid from a goal) and let the user choose to go ahead.
 - Open buttons (own profile): Dashboard → Transactions (right tab); section
   Overview → its tab → back to Transactions. Shared: Dashboard → section
   overview → its tab → your own profile. Category/account Opens keep their filter.
