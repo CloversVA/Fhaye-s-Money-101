@@ -14,14 +14,19 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
     even when there is only one item.
   - Shared-loan groups come first, then other send-to groups, then "<other> owes you".
   - The tick box is on the group card (ticks every item in it), not on items inside.
-  - Show what the other person will pay you next ("coming up"), and count later
-    months when the user views them.
+  - Count later months when the user views them. Never add a "<other> will pay
+    you · coming up" card (the owner rejected it).
+  - Show the "📷 QR" button on every send-to group whose account has a saved QR
+    (match names loosely: apostrophes, spaces, case).
 - Paid things are obvious at a glance: green tint, green left edge, "✓ Paid" pill
-  ("✓ All paid" on groups), in every theme. When a group is all paid, only the
-  smaller inner cards in its dropdown are full green; the outer card stays plain.
+  ("✓ All paid" on groups), in every theme. When a group or account row is all
+  paid (including "Paid when bought" cash/debit rows), the OUTER card is green
+  (tint + green left edge + pill) and the inner cards stay white with a "✓ Paid"
+  pill and struck-through name (owner's GCash screenshot). Never strike through
+  the main card's name; only inner items are struck.
 - Ticks must change the numbers: "Still to pay" counts card bills (Shopee PayLater,
   Maya, subscriptions) and Borrowed paybacks, and ticking them lowers it. Borrowed
-  rows are tickable (paid from the goal). Cash/debit spends are "Paid when bought"
+  rows are tickable (paid back from expenses). Cash/debit spends are "Paid when bought"
   (no tick). Unticking restores everything.
 - Installments: Edit and Delete only on the plan (main transaction). Monthly rows
   only get Open (in Transactions: "View plan").
@@ -29,14 +34,15 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   balances). A deposit counts as whoever added it; "both" = each person's amount.
 - If you have no share in a shared item, show it as "<other> pays you", never as
   a ₱0 expense of yours.
-- Borrowed has two kinds:
-  - Paid back from expenses (stays in Borrowed): the full amount leaves the goal
-    now; monthly paybacks count in the budget and Still to pay; each tick puts
-    the money back into the goal. "Borrow from savings" when an expense account
-    is short also asks how many months to pay it back from expenses (those
-    paybacks are in Still to pay but not counted in the budget a second time).
-  - Paid back from another savings goal: it is a loan between goals (S.loans with
-    lg = lender goal). It shows in Loans, not in the expenses budget.
+- Borrowed vs Loan (the owner's definition):
+  - Borrowed = paid back from EXPENSES. The full amount leaves the chosen goal now;
+    monthly paybacks count in the budget and Still to pay; each tick puts the money
+    back into the goal. The Borrowed form has no "pay back from savings" option.
+    "Borrow from savings" when an expense account is short also asks how many
+    months to pay it back from expenses (not counted in the budget a second time).
+  - Loan = paid from SAVINGS. The Loan form's "Where the money comes from" can be a
+    lender/store or "🐷 Take the full amount from" another goal (lg = lender goal).
+    Loans never touch the expenses budget.
 - Warn before anything would make a goal negative (adds and edits of Borrowed,
   savings withdrawals, loans paid from a goal) and let the user choose to go ahead.
 - Open buttons (own profile): Dashboard → Transactions (right tab); section
