@@ -62,6 +62,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
     account with the 📷 QR button.
 - QR codes for accounts that are neither Fhaye’s nor Mae’s (lenders) are uploaded
   in Shared → Loans ("📷 QR codes for other accounts") and stored in the shared doc.
+- "Already paid until <month>" / "already paid my share in full" (shared loans: your
+  settings S.shPu/S.shPuK; solo loans: l.pu) marks those months paid but NOTHING comes
+  out of any account or goal for them, and the other person doesn't receive or get
+  alerted for them. Only ticks after that range move money.
 - Warn before anything would make a goal negative (adds and edits of Borrowed,
   savings withdrawals, loans paid from a goal) and let the user choose to go ahead.
   Judge it day by day (negPath): on the purchase date count only allocations
