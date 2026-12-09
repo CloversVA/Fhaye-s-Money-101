@@ -15,14 +15,16 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   - Order (owner's sequence): solo expenses → solo loans → shared expenses →
     shared loans → what you receive from the other person.
   - The tick box is on the group card (ticks every item in it). When a group has
-    more than one item, each item also gets a mini tick (shared, Borrowed, loans).
+    Every item also gets its own mini tick, even when it is the only one
+    (shared, Borrowed, loans).
     Proof ("📎 Add proof" / "📎 Mae’s proof") is ALWAYS on the individual items,
     never on the group card, even for a single item, in every list (solo, pays you,
     Shared Who owes who). Card bills (Maya, Shopee PayLater) are paid as one bill:
     group tick only.
 - Nothing comes out of an account or goal until it is ticked paid (shared shares,
   gifts "from Gift savings", loans, card bills, Borrowed paybacks). Only "Paid when
-  bought" cash/debit spends and Borrowed's initial withdrawal leave right away.
+  bought" cash/debit spends and Borrowed's initial withdrawal leave right away (the
+  owner confirmed both exceptions).
   - Count later months when the user views them. Every list ("<other> pays you",
     Shared "Fhaye → Mae" / "Mae → Fhaye") shows only items dated in the viewed
     period; never carry earlier unpaid months into a later month's list (that
