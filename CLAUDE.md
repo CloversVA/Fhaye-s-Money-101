@@ -20,8 +20,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
     (match names loosely: apostrophes, spaces, case).
 - Paid things are obvious at a glance: green tint, green left edge, "✓ Paid" pill
   ("✓ All paid" on groups), in every theme. When a group or account row is all
-  paid (including "Paid when bought" cash/debit rows), only the smaller inner
-  cards in its dropdown are full green; the outer card stays plain.
+  paid (including "Paid when bought" cash/debit rows), the OUTER card is green
+  (tint + green left edge + pill) and the inner cards stay white with a "✓ Paid"
+  pill and struck-through name (owner's GCash screenshot). Never strike through
+  the main card's name; only inner items are struck.
 - Ticks must change the numbers: "Still to pay" counts card bills (Shopee PayLater,
   Maya, subscriptions) and Borrowed paybacks, and ticking them lowers it. Borrowed
   rows are tickable (paid back from expenses). Cash/debit spends are "Paid when bought"
