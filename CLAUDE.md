@@ -60,6 +60,26 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   Overview → its tab → back to Transactions. Shared: Dashboard → section
   overview → its tab → your own profile. Category/account Opens keep their filter.
 
+- One card format everywhere (dashboard Payments, Transactions "Payments by account",
+  Expenses tab "By account", Shared Who owes who): the card TITLE is the account
+  (💳 Maya Black, 🛍️ Cash, 🐷 goal, ➡️ Tito’s Maribank, 💞 Mae’s GoTyme), the
+  SUBTITLE is type · due date · status ("Due Dec 15 · Pending" / "✓ Paid"). Inside
+  the Items dropdown the item title is what it's for, the subtitle is date · kind.
+  Never "1 item" / "3 items" in subtitles. Dashboard and Transactions use the same
+  builder (payCards), so they always match; Shared uses the same groups (owList).
+- Order of payment cards: solo (cash/debit, then cards) → Borrowed paybacks →
+  solo loans → shared loan → your own shared share → send to the other person's
+  accounts → "<other> pays you". Solo always above shared; sending to others below
+  sending to own. A solo loan is in a dropdown even when alone.
+- Transactions: completed expenses stay in place (no "Completed" section). Income:
+  upcoming on top, received at the bottom of the section, green like paid items.
+- No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
+- A credit card marked "subscriptions" (Maya Black) is charged in the month of the
+  subscription (no statement shift), so it shows in that month everywhere.
+- Ticked card bills and Borrowed paybacks come out of the expenses account (shAcc)
+  in Accounts, so Accounts balances follow the Expenses tab.
+- Zero-share shared items never count as pending items of yours.
+
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
 in all three profiles; there must be no console errors.
