@@ -134,3 +134,6 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
 in all three profiles; there must be no console errors.
+- Logo: the browser tab icon (favicon) is the original R logo, made bolder. The pink
+  rounded-tile R is ONLY the phone home-screen icon (apple-touch-icon). The faded
+  watermark in the middle of the background and the password screen use the original R. No logo in the header.
