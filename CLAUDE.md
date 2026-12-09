@@ -116,6 +116,12 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   Accounts deducts it from, shAcc), as "Shared · you paid for both · your share ·
   💞 <other> pays you ₱X". The other person's share stays in "<other> pays you".
   There is no "You paid (shared)" group. Display only: balances are unchanged.
+- Payment alerts when one of you pays the other (ticks a share owed to the other):
+  - In-app: "🔔 New: <other> paid you ₱X" box at the top of the payer's partner's
+    dashboard, from the other's ticks (seen keys in S.seenP; "✓ Got it" clears).
+  - Phone: ntfy.sh. Settings in Shared → Dashboard "🔔 Phone notifications"
+    (S.ntfy = {t: secret channel, h: hide names/amounts}, in the shared doc).
+    Ticking sends to "<t>-fhaye" / "<t>-mae" (the receiver's); settle up too.
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
