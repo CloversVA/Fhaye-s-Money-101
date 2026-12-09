@@ -19,7 +19,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
     and its own "📎 Add proof"; the group then has no proof button. Card bills
     (Maya, Shopee PayLater) are paid as one bill: group tick only. Single-item
     groups keep tick and proof on the group card only.
-  - Count later months when the user views them. Never add a "<other> will pay
+  - Count later months when the user views them. Every list ("<other> pays you",
+    Shared "Fhaye → Mae" / "Mae → Fhaye") shows only items dated in the viewed
+    period; never carry earlier unpaid months into a later month's list (that
+    made monthly subscriptions look doubled). Totals like "owes you" stay running. Never add a "<other> will pay
     you · coming up" card (the owner rejected it).
   - Show the "📷 QR" button on every send-to group whose account has a saved QR
     (match names loosely: apostrophes, spaces, case).
