@@ -122,6 +122,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   - Phone: ntfy.sh. Settings in Shared → Dashboard "🔔 Phone notifications"
     (S.ntfy = {t: secret channel, h: hide names/amounts}, in the shared doc).
     Ticking sends to "<t>-fhaye" / "<t>-mae" (the receiver's); settle up too.
+- Nudges: each "<other> pays you" card with something unpaid has "🔔 Nudge" (shows
+  "Nudged · again" once used today). It saves {to, dest, keys} in the sender's
+  S.nudges and buzzes the other's ntfy channel. The other sees "🔔 Reminders" at
+  the top of their dashboard until they tap OK or tick those items.
 
 ## Checking changes
 Load the page headless (Playwright, Firebase blocked) and click through every tab
