@@ -105,6 +105,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   month to month. Savings What if follows every planned goal change (fwDelta).
 - Future Accumulations → Overview counts everything like Transactions → All:
   income, expenses, saved, family, plus loan payments (shown, not taken from left over).
+- Future Accumulations lists every transaction too (futTx, from ledger like
+  Transactions → All): one card per month ("In +₱X · Out −₱Y"), Items dropdown with
+  each transaction. Overview = everything; Income/Expenses/Savings tabs = their kind.
+  "Next 12 months" = from today on ("coming up"); "Year to date" = this year.
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
