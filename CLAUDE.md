@@ -97,6 +97,26 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Starting balances (Accounts, Expenses tab): "＋ Add an account" adds a new expenses
   account with its starting balance (also adds it to Expenses); ✕ removes one from
   Expenses (balance kept). Typed numbers are kept when adding/removing.
+- What if (Expenses → What if, Savings → What if, Future → What if, and Shared's):
+  the purchase list is saved in the doc (S.simL / S.swl / S.fwl) and stays after a
+  refresh until removed; every item has Edit and ✕. Money left (allLeft) counts
+  everything: starting balances (+ corrections), all income, expenses (shared,
+  subscriptions, installments, Borrowed), savings allocations and family, carried
+  month to month. Savings What if follows every planned goal change (fwDelta).
+- Future Accumulations → Overview counts everything like Transactions → All:
+  income, expenses, saved, family, plus loan payments (shown, not taken from left over).
+- Future Accumulations lists every transaction too (futTx, from ledger like
+  Transactions → All): one card per month ("In +₱X · Out −₱Y"), Items dropdown with
+  each transaction. Overview = everything; Income/Expenses/Savings tabs = their kind.
+  "Next 12 months" = from today on ("coming up"); "Year to date" = this year.
+- Shared loans you pay from a goal (your settings "🐷 I pay this from savings"):
+  every unpaid upcoming payment (your share) lowers that goal in Future
+  Accumulations, Savings What if and negative-goal checks (fwShL in fwDelta), and
+  shows in the Future lists as "Shared loan · your share · from 🐷 <goal>".
+- Shared loans you pay from an expenses account (Cash etc.): your share of every
+  payment in the month comes off "left over" (st().lc, shLCash) on the dashboard,
+  Future Accumulations and What if (not the expenses budget). Gifts "from Gift
+  savings" still to come lower the Gift goal in projections (fwDelta).
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
