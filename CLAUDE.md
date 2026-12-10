@@ -113,6 +113,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   every unpaid upcoming payment (your share) lowers that goal in Future
   Accumulations, Savings What if and negative-goal checks (fwShL in fwDelta), and
   shows in the Future lists as "Shared loan · your share · from 🐷 <goal>".
+- Shared loans you pay from an expenses account (Cash etc.): your share of every
+  payment in the month comes off "left over" (st().lc, shLCash) on the dashboard,
+  Future Accumulations and What if (not the expenses budget). Gifts "from Gift
+  savings" still to come lower the Gift goal in projections (fwDelta).
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
