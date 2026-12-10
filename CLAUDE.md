@@ -109,6 +109,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
   Transactions → All): one card per month ("In +₱X · Out −₱Y"), Items dropdown with
   each transaction. Overview = everything; Income/Expenses/Savings tabs = their kind.
   "Next 12 months" = from today on ("coming up"); "Year to date" = this year.
+- Shared loans you pay from a goal (your settings "🐷 I pay this from savings"):
+  every unpaid upcoming payment (your share) lowers that goal in Future
+  Accumulations, Savings What if and negative-goal checks (fwShL in fwDelta), and
+  shows in the Future lists as "Shared loan · your share · from 🐷 <goal>".
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
