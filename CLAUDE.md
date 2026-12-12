@@ -133,6 +133,10 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Solo Savings → Overview "💞 Shared savings" rows: "You +₱X · Shared +₱Y this month"
   (your own deposits this month, no starting balances · the goal's change this month).
   Never the all-time "Your part".
+- Shared profile goal rows (Savings → Overview and Dashboard → Savings): "Fhaye +₱X ·
+  Mae +₱Y this month/this period" (each person's deposits in the period, no starting
+  balances), never all-time parts. Shared Dashboard → Expenses rows: subtitle is only
+  "Fhaye ₱X · Mae ₱Y" (item names live in the Items dropdown).
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
