@@ -130,9 +130,9 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Solo Savings "In savings" tile subtitle: "In savings · ₱X incl. shared" (own savings +
   your part of shared goals, shGoals().mine). Accounts → Savings row: "GoTyme · ₱X with
   your shared part (₱Y)". Only when there are shared goals.
-- Solo Savings → Overview "💞 Shared savings" rows: "Your part this month ₱X" (your own
-  deposits/withdrawals in the viewed month, "this year" in year view; no starting
-  balances) · "goal +₱Y this month". Not your all-time part.
+- Solo Savings → Overview "💞 Shared savings" rows: "You +₱X · Shared +₱Y this month"
+  (your own deposits this month, no starting balances · the goal's change this month).
+  Never the all-time "Your part".
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
