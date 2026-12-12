@@ -126,6 +126,9 @@ Accounts, Who owes who, pending lists. Don't wait to be asked twice.
 - Shared goals: starting balance per person (Add goal and Edit goal: Fhaye’s /
   Mae’s), saved as one o:1 entry by "each" with sp [F,M] (setStartSh). Old ones
   without an owner count half each.
+- Solo Savings "In savings" tile subtitle: "In savings · ₱X incl. shared" (own savings +
+  your part of shared goals, shGoals().mine). Accounts → Savings row: "GoTyme · ₱X with
+  your shared part (₱Y)". Only when there are shared goals.
 - No "Send payments to… (not set)" option. Accounts have no "built-in" tag.
 - A credit card marked "subscriptions" (Maya Black) is charged in the month of the
   subscription (no statement shift), so it shows in that month everywhere.
